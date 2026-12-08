@@ -10,6 +10,7 @@ alias ...='cd ../../' # Go back 2 directory levels
 alias edit='$EDITOR' # Opens any file in $editor
 {{ if eq .role "personal" -}}
 alias f='open -a Finder ./' # Opens current directory in MacOS Finder
+alias brave-default='open -na "Brave Browser" --args --user-data-dir="$HOME/Library/Application Support/BraveSoftware/Brave-Browser" --profile-directory=Default' # Everyday Brave profile, even if another Brave instance is running
 {{ end -}}
 alias ~="cd ~" # Go Home
 alias c='clear' # Clear terminal display
