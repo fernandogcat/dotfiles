@@ -1,0 +1,28 @@
+{{- if and (eq .chezmoi.os "darwin") (eq .role "personal") -}}
+#!/bin/bash
+# Installs the Default-profile VSCodium extensions listed in dot_config/vscodium/extensions.txt.
+# Re-runs when that list changes (it is rendered into this script).
+set -eufo pipefail
+
+codium=$(command -v codium || true)
+[ -z "$codium" ] && [ -x /Applications/VSCodium.app/Contents/Resources/app/bin/codium ] \
+  && codium=/Applications/VSCodium.app/Contents/Resources/app/bin/codium
+if [ -z "$codium" ]; then
+  echo "vscodium-extensions: codium not found, skipping"
+  exit 0
+fi
+
+installed=$("$codium" --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]')
+while read -r ext; do
+  [ -z "$ext" ] && continue
+  if ! grep -qxF "$(echo "$ext" | tr '[:upper:]' '[:lower:]')" <<<"$installed"; then
+    "$codium" --install-extension "$ext"
+  fi
+done <<'LIST'
+{{ include "dot_config/vscodium/extensions.txt" | trim }}
+LIST
+
+# Custom CSS and JS Loader patches VSCodium.app itself, so this step stays manual
+# (and must be redone after every VSCodium update):
+echo "vscodium-extensions: for the cursor trail, run F1 > 'Enable Custom CSS and JS' in VSCodium"
+{{ end -}}

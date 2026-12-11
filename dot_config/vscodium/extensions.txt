@@ -1,0 +1,3 @@
+geequlim.godot-tools
+oderwat.indent-rainbow
+s-h-a-d-o-w.vscode-custom-css
