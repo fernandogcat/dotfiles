@@ -4,5 +4,15 @@
     // VSCodium only (its built-in theme ids dropped the "Default " prefix)
     "workbench.colorTheme": "Dark Modern",
     "editor.formatOnSave": true,
-    "editor.unicodeHighlight.nonBasicASCII": false
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    // Cursor as in Ghostty and the live-coding profile: red underline that jumps (no slide).
+    // The trail is ~/.config/vscodium/cursor-trail.js, injected app-wide by Custom CSS and JS Loader.
+    // That extension is installed by run_onchange_after_70-vscodium-extensions; enabling it stays manual:
+    // F1 > "Enable Custom CSS and JS" (patches VSCodium.app; redo after every VSCodium update).
+    "vscode_custom_css.imports": ["file://{{ .chezmoi.homeDir }}/.config/vscodium/cursor-trail.js"],
+    "editor.cursorStyle": "underline",
+    "editor.cursorWidth": 3,
+    "editor.cursorSmoothCaretAnimation": "off",
+    "editor.cursorBlinking": "smooth",
+    "editor.smoothScrolling": true
 }
