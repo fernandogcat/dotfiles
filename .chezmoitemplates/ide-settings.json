@@ -35,6 +35,7 @@
     "workbench.colorCustomizations": {
         "terminal.background": "#151515",
         "terminal.foreground": "#A1B0B8",
+        "editorCursor.foreground": "#ee6857",
         "terminalCursor.foreground": "#ee6857",
         "terminal.selectionBackground": "#323232",
         "terminal.selectionForeground": "#CFCFCF",
